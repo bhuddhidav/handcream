@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowHands | Find Your Perfect Hand Cream</title>
+    <meta name="description"
+        content="Discover the best hand cream for your skin type and concerns with our personalized recommendation engine.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Elements for Aesthetics -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class='bx bxs-spa'></i> GlowHands
+            </div>
+            <button class="nav-btn" onclick="resetApp()">Start Over</button>
+        </header>
+
+        <!-- View 1: Welcome -->
+        <section id="view-welcome" class="view active">
+            <div class="hero-content">
+                <span class="badge">Personalized Suggestions</span>
+                <h1>Discover Your Perfect Hand Cream</h1>
+                <p>Take our 5-step quiz to find the ideal hand cream tailored to your skin type, texture preference,
+                    scent, and budget.</p>
+                <button class="btn btn-primary" onclick="startQuiz()">
+                    Find My Match <i class='bx bx-right-arrow-alt'></i>
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="glass-card decor-card">
+                    <img src="images/hero.jpg" alt="Hand cream aesthetic">
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: Quiz -->
+        <section id="view-quiz" class="view hidden">
+            <div class="quiz-container glass-panel">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-header">
+                    <span class="question-num" id="question-num">Question 1 of 5</span>
+                    <h2 id="question-text">What is your primary skin concern?</h2>
+                </div>
+                <div class="options-grid" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>Back</button>
+                    <!-- Next button appears when option selected, but for better UX, clicking option auto-advances -->
+                </div>
+            </div>
+        </section>
+
+        <!-- View 3: Loading -->
+        <section id="view-loading" class="view hidden">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <h2>Analyzing your preferences...</h2>
+                <p>Finding the most suitable hand creams for you.</p>
+            </div>
+        </section>
+
+        <!-- View 4: Results -->
+        <section id="view-results" class="view hidden">
+            <div class="results-header">
+                <h2>Your Perfect Matches</h2>
+                <p>Based on your answers, here are the best hand creams for you.</p>
+            </div>
+            <div class="results-grid" id="results-container">
+                <!-- Products injected via JS -->
+            </div>
+            <div class="results-footer">
+                <button class="btn btn-secondary" onclick="resetApp()">Retake Quiz</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
